@@ -1,0 +1,13 @@
+# 研究资料与构建产物（不随插件分发、不入库）
+refs/
+refs3/
+build/
+tools/.cache/
+*.spmod
+
+# Python 字节码缓存
+__pycache__/
+*.pyc
+
+# 宿主 JVM 崩溃日志（可能落在工作目录）
+hs_err_pid*.log

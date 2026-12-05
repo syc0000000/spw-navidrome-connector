@@ -1,0 +1,127 @@
+{
+  "configs": [
+    {
+      "title": "Navidrome 连接",
+      "config": "navidrome.json",
+      "preferences": [
+        {
+          "type": "edittext",
+          "key": "server.address",
+          "title": "服务器地址",
+          "summary": "例如 https://music.example.com ，不要追加 /rest",
+          "default_value": ""
+        },
+        {
+          "type": "edittext",
+          "key": "server.username",
+          "title": "用户名",
+          "summary": "Navidrome 账号",
+          "default_value": ""
+        },
+        {
+          "type": "edittext",
+          "key": "server.password",
+          "title": "密码",
+          "summary": "点「连接并保存」后会被加密保存并从配置里清空",
+          "default_value": ""
+        },
+        {
+          "type": "switch",
+          "key": "server.allowHttp",
+          "title": "允许明文 HTTP",
+          "summary": "仅在可信局域网使用；公网请用 HTTPS",
+          "default_value": true
+        },
+        {
+          "type": "button",
+          "title": "连接并保存",
+          "summary": "校验连接后加密保存凭据，并同步曲库",
+          "arrow_type": "arrow",
+          "on_click": "com.nbbnbb.spw.navidrome.NavidromePlugin.connectAndSave"
+        },
+        {
+          "type": "button",
+          "title": "立即同步曲库",
+          "summary": "重新拉取 Navidrome 曲库、歌单与播放次数",
+          "arrow_type": "arrow",
+          "on_click": "com.nbbnbb.spw.navidrome.NavidromePlugin.syncNow"
+        },
+        {
+          "type": "button",
+          "title": "断开并清除凭据",
+          "summary": "只删除本机保存的账号密码，不动已写入曲库的行",
+          "arrow_type": "none",
+          "on_click": "com.nbbnbb.spw.navidrome.NavidromePlugin.disconnect"
+        }
+      ]
+    },
+    {
+      "title": "同步",
+      "config": "sync.json",
+      "preferences": [
+        {
+          "type": "switch",
+          "key": "sync.nowPlaying",
+          "title": "上报正在播放",
+          "summary": "把当前曲目与进度同步给 Navidrome",
+          "default_value": true
+        },
+        {
+          "type": "switch",
+          "key": "sync.scrobble",
+          "title": "上报播放记录",
+          "summary": "有效收听达到门槛后计一次播放",
+          "default_value": true
+        },
+        {
+          "type": "switch",
+          "key": "sync.playlists",
+          "title": "同步歌单",
+          "summary": "把 Navidrome 歌单写进椒盐歌单，并回传插件歌单的改动",
+          "default_value": true
+        },
+        {
+          "type": "switch",
+          "key": "sync.playCount",
+          "title": "导入播放次数",
+          "summary": "同步时把 Navidrome 的播放次数写进曲库",
+          "default_value": true
+        },
+        {
+          "type": "switch",
+          "key": "sync.covers",
+          "title": "下载封面",
+          "summary": "为专辑与艺术家生成宿主可读的封面",
+          "default_value": true
+        },
+        {
+          "type": "button",
+          "title": "查看同步状态",
+          "summary": "显示最近一次同步结果",
+          "arrow_type": "none",
+          "on_click": "com.nbbnbb.spw.navidrome.NavidromePlugin.showStatus"
+        }
+      ]
+    },
+    {
+      "title": "维护",
+      "config": "config.json",
+      "preferences": [
+        {
+          "type": "button",
+          "title": "撤销写入曲库的行",
+          "summary": "删除本插件写入的全部曲目与歌单行，宿主原有数据不动",
+          "arrow_type": "none",
+          "on_click": "com.nbbnbb.spw.navidrome.NavidromePlugin.purgeLibrary"
+        },
+        {
+          "type": "button",
+          "title": "查看日志位置",
+          "summary": "插件日志写在插件数据目录的 logs 目录下",
+          "arrow_type": "none",
+          "on_click": "com.nbbnbb.spw.navidrome.NavidromePlugin.showLogPath"
+        }
+      ]
+    }
+  ]
+}

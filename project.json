@@ -1,0 +1,22 @@
+{
+  "$comment": "插件元数据唯一事实来源；打包脚本只读这里。",
+  "pluginId": "com.nbbnbb.spw.navidrome",
+  "version": "0.1.0",
+  "name": "Navidrome 曲库连接器",
+  "provider": "nbbnbb",
+  "description": "把 Navidrome 曲库写进椒盐音乐原生音乐库，原生播放并同步播放信息、播放记录与歌单",
+  "openSourceUrl": "https://github.com/syc0000000/spw-navidrome-connector",
+  "mainClass": "com.nbbnbb.spw.navidrome.NavidromePlugin",
+  "extensionPoint": "com.xuncorp.spw.workshop.api.PlaybackExtensionPoint",
+  "extensionClasses": [
+    "com.nbbnbb.spw.navidrome.PlaybackExtension"
+  ],
+  "hasConfig": true,
+  "permissions": ["class-transform", "library-read"],
+  "targetSpwVersion": "1.20.0",
+  "javaRelease": "25",
+  "manifestVersion": "1.0",
+  "sourceDir": "src/main/java",
+  "resourceDir": "src/main/resources",
+  "distDir": "build/dist"
+}
