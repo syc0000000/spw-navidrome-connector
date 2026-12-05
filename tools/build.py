@@ -13,7 +13,7 @@
 .spmod 结构（宿主解压后的插件目录）：
     META-INF/MANIFEST.MF                       根 manifest（PF4J 读它）
     classes/**                                 编译产物 + 资源 + META-INF/{MANIFEST.MF,extensions.idx,services/*}
-    LICENSE / THIRD_PARTY.md
+    LICENSE / README.md
 """
 from __future__ import annotations
 
@@ -322,7 +322,7 @@ def stage(project: dict) -> None:
     services = classes_meta / "services" / project["extensionPoint"]
     services.parent.mkdir(parents=True, exist_ok=True)
     services.write_text("".join(f"{c}\n" for c in project["extensionClasses"]), encoding="utf-8", newline="\n")
-    for extra in ("LICENSE", "THIRD_PARTY.md", "README.md"):
+    for extra in ("LICENSE", "README.md"):
         src = ROOT / extra
         if src.is_file():
             shutil.copy2(src, STAGE / extra)
